@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "paygate-to"
+version = "1.0.0"
+description = "Python SDK for PayGate.to: card and crypto payments without KYC, instant payouts to your own wallet, and signed callback verification."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.9"
+authors = [{ name = "PayGate.to" }]
+keywords = ["paygate", "paygate.to", "payments", "payment gateway", "crypto", "bitcoin", "usdc", "usdt", "credit card", "no kyc", "white label"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Topic :: Office/Business :: Financial",
+    "Topic :: Software Development :: Libraries",
+    "Typing :: Typed",
+]
+dependencies = []
+
+[project.optional-dependencies]
+test = ["pytest>=7", "cryptography>=41"]
+
+[project.urls]
+Homepage = "https://paygate.to/"
+Documentation = "https://github.com/paygate-to/python-sdk#readme"
+Source = "https://github.com/paygate-to/python-sdk"
+Issues = "https://github.com/paygate-to/python-sdk/issues"
+Changelog = "https://github.com/paygate-to/python-sdk/blob/main/CHANGELOG.md"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+paygate_to = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["integration: calls the live PayGate.to API (opt in with PAYGATE_INTEGRATION=1)"]
